@@ -1,0 +1,9 @@
+{
+  "id": "academic-daily-calendar",
+  "name": "热力图日历",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "自定义日历，支持热力图、农历、自适应主题色，联动Templater",
+  "author": "Academic Developer",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,244 @@
+/* =========================================================================
+   🎛️ 全局重置与等比例字号控制
+   ========================================================================= */
+.academic-calendar-wrapper {
+    /* 🚀 核心：全局基础字号，由 main.ts 动态控制 */
+    font-size: var(--cal-font-size, 13px); 
+    
+    padding: 0.9em 1em; 
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    user-select: none;
+    background-color: transparent;
+}
+
+/* =========================================================================
+   📐 控制头部 (全部使用 em 随字号自动缩放)
+   ========================================================================= */
+.academic-calendar-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.6em;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1em;
+}
+
+.academic-switcher-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.2em;
+    background: transparent !important;
+    border: none !important;
+}
+
+.academic-switcher-text {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--text-normal);
+    min-width: 3.8em;
+    text-align: center;
+}
+
+.academic-calendar-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1.1em; 
+    font-weight: 300; 
+    padding: 0 0.2em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.1s ease, transform 0.1s ease;
+}
+
+.academic-calendar-btn:hover {
+    color: var(--user-accent-color, var(--interactive-accent));
+    transform: scale(1.1);
+}
+
+.academic-stats-container {
+    justify-self: end;
+    font-size: 0.7em;
+    color: var(--text-muted);
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.academic-today-btn {
+    justify-self: end;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--text-muted);
+    font-size: 0.72em;
+    font-weight: 600;
+    padding: 0.2em 0;
+    cursor: pointer;
+    transition: color 0.1s ease;
+}
+
+.academic-today-btn:hover {
+    color: var(--user-accent-color, var(--interactive-accent));
+}
+
+/* =========================================================================
+   ✂️ 星期行与分割线
+   ========================================================================= */
+.academic-week-header {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+    font-size: 0.68em;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid var(--divider-color); 
+    margin-bottom: 0.9em;
+    opacity: 0.7;
+}
+
+/* =========================================================================
+   📆 日期网格与去噪设计（方框、圆角随字号自动呼吸缩放）
+   ========================================================================= */
+.academic-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 0.9em;     
+    column-gap: 0.4em;   
+}
+
+.academic-day-cell.empty {
+    visibility: hidden;
+}
+
+.academic-day-cell {
+    aspect-ratio: 1; 
+    border-radius: 0.45em; /* 🚀 圆角大小随字号自动缩放 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; 
+    padding: 0.35em 0 0.45em 0; /* 🚀 内边距随字号自动缩放 */
+    cursor: pointer;
+    position: relative; 
+    font-size: 0.82em;
+    transition: all 0.12s ease;
+    box-sizing: border-box;
+    overflow: visible !important;   
+}
+
+.academic-solar-text {
+    font-size: 1.02em;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.academic-lunar-text {
+    font-size: 0.52em; 
+    line-height: 1;
+    transform: scale(0.95); 
+    width: 95%;
+    text-align: center;
+    white-space: nowrap;      
+    overflow: hidden;         
+    text-overflow: ellipsis;  
+    opacity: 0.55;
+}
+
+/* =========================================================================
+   🎨 稳定版热力图
+   ========================================================================= */
+.academic-level-0 {
+    background-color: transparent;
+    color: var(--text-muted);
+}
+.academic-level-0:hover {
+    background-color: var(--background-modifier-hover);
+    color: var(--text-normal);
+}
+
+.academic-level-1 { background-color: var(--cal-bg-1); color: var(--cal-text-1); }
+.academic-level-1:hover { transform: scale(1.05); }
+
+.academic-level-2 { background-color: var(--cal-bg-2); color: var(--cal-text-2); }
+.academic-level-2:hover { transform: scale(1.05); }
+
+.academic-level-3 { background-color: var(--cal-bg-3); color: var(--cal-text-3) !important; }
+.academic-level-3:hover { transform: scale(1.05); }
+
+.academic-level-4 { background-color: var(--cal-bg-4); color: var(--cal-text-4) !important; font-weight: bold; }
+.academic-level-4:hover { transform: scale(1.05); }
+
+/* =========================================================================
+   ⏰ 今日日期：“框外居中”实心指示小红点（位置、大小随字号自动缩放）
+   ========================================================================= */
+.academic-day-cell.is-today::after {
+    content: "";
+    position: absolute;
+    bottom: -0.5em; /* 🚀 位置自动适应 */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.32em;  /* 🚀 大小自动适应 */
+    height: 0.32em; /* 🚀 大小自动适应 */
+    border-radius: 50%;
+    background-color: #ff4530 !important; 
+    box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+/* =========================================================================
+   💎 智能字体下拉气泡框样式
+   ========================================================================= */
+.academic-font-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.academic-font-dropdown {
+    position: absolute;
+    top: 105%;
+    left: 0;
+    right: 0;
+    background-color: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 9999; 
+    padding: 4px;
+}
+
+.academic-font-dropdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: var(--text-normal);
+    transition: background-color 0.1s ease;
+}
+
+.academic-font-dropdown-item:hover {
+    background-color: var(--background-modifier-hover);
+}
+
+.academic-font-dropdown-active {
+    color: var(--text-success);
+    font-weight: 600;
+}
+
+.academic-font-dropdown-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
